@@ -21,10 +21,12 @@ Regla: 2-3 envios bien hechos por tanda. Pablo cierra captcha/OAuth/emails.
 
 | Destino | Tipo | Estado | URL evidencia | Fecha |
 |---|---|---|---|---|
-| freestuff.dev/submit | form -> GitHub PR | pendiente | | |
+| freestuff.dev/submit | form -> GitHub PR | ENVIADO | https://github.com/hilmanski/freeStuffDev/pull/2177 | 2026-10-13 |
+| neeed.directory (Education) | form | siguiente | | |
+| codetrendy.com | form | pendiente | | |
 | DevHunt | login GitHub + CTA | pendiente | | |
 | SaaSHub | post-login listing | pendiente | | |
-| awesome-lists (awesome-kids-education o similar) | PR | pendiente | | |
+| awesome-homeschooling (muriloime) | PR | pendiente | | |
 | AlternativeTo | listing | pendiente | | |
 | reddit r/homeschool / r/Teachers (con OK Pablo) | post | NO sin OK | | |
 
