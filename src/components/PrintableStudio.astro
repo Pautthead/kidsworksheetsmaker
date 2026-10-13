@@ -69,11 +69,11 @@ const preselect = activity ?? '';
       </div>
     </div>
 
-    <!-- tracing -->
-    <div x-show="selected === 'tracing'" class="mt-4 space-y-4">
+    <!-- tracing + handwriting (same engine, different defaults) -->
+    <div x-show="selected === 'tracing' || selected === 'handwriting'" class="mt-4 space-y-4">
       <div>
-        <label class="block text-sm font-semibold text-muted" for="tracing-text">Name or word</label>
-        <input id="tracing-text" type="text" x-model="tracingText" maxlength="20" placeholder="Emma" class="mt-1 min-h-[44px] w-full rounded-lg border border-line px-3" />
+        <label class="block text-sm font-semibold text-muted" for="tracing-text" x-text="selected === 'handwriting' ? 'Word or sentence' : 'Name or word'">Name or word</label>
+        <input id="tracing-text" type="text" x-model="tracingText" :maxlength="selected === 'handwriting' ? 60 : 20" :placeholder="selected === 'handwriting' ? 'The cat sat on the mat' : 'Emma'" class="mt-1 min-h-[44px] w-full rounded-lg border border-line px-3" />
       </div>
       <div>
         <label class="block text-sm font-semibold text-muted" for="tracing-lines">Practice lines: <span x-text="tracingLines"></span></label>
@@ -262,14 +262,17 @@ declare global {
           const svg = `<svg width="700" height="${half * 26 + 40}" viewBox="0 0 700 ${half * 26 + 40}" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,10)">${body}</g></svg>`;
           return { svg, title: 'math-worksheet' };
         }
-        case 'tracing': {
+        case 'tracing':
+        case 'handwriting': {
+          const isHandwriting = this.selected === 'handwriting';
+          const text = isHandwriting && !this.tracingText ? 'The cat sat on the mat' : (this.tracingText || 'Emma');
           const w = generateTracingWorksheet({
-            text: this.tracingText || 'Emma',
+            text,
             fontSize: 48,
             lineCount: this.tracingLines,
             showGuides: this.tracingGuides,
           });
-          return { svg: w.svg, title: `name-tracing-${slug(this.tracingText || 'name')}` };
+          return { svg: w.svg, title: `${isHandwriting ? 'handwriting' : 'name-tracing'}-${slug(this.tracingText || text)}` };
         }
         case 'wordsearch': {
           const words = this.wsWords.split(',').map((s: string) => s.trim()).filter(Boolean);
