@@ -1,0 +1,2 @@
+# Placeholder: replace pub id with the real Adsterra account id when live.
+kidsworksheetsmaker.com, DIRECT, REPLACE_WITH_ADSTERRA_ID

@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  robots?: string;
+  /** Hide the top ad banner (legal pages) */
+  noAds?: boolean;
+}
+
+const { title, description, canonical, robots = 'index, follow', noAds = false } = Astro.props;
+const SITE = 'https://kidsworksheetsmaker.com';
+const canonical0 = canonical ?? new URL(Astro.url.pathname, SITE).href.replace(/\/$/, '');
+const cleaned = canonical0.replace(/\.html$/, '').replace(/\/index$/, '');
+const url = cleaned === SITE ? `${SITE}/` : cleaned;
+const ogImage = `${SITE}/og-image.png`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content={robots} />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kids Worksheets Maker" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#101014" />
+
+    <!-- Anti-flash: apply stored theme BEFORE first paint -->
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch {
+        /* storage blocked: falls back to prefers-color-scheme */
+      }
+    </script>
+
+    <slot name="head" />
+
+    <!-- Adsterra Social Bar (site-wide, floating; no container needed) -->
+    <script is:inline async src="https://pl31805366.profitableratecpmnetwork.com/51/e1/af/51e1afbd116592a7d99f40a1bebb4b83.js"></script>
+  </head>
+  <body class="min-h-screen bg-bg text-ink antialiased">
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
+    <Navbar />
+    {!noAds && <AdSlot slot="top" />}
+    <slot />
+    <Footer />
+  </body>
+</html>

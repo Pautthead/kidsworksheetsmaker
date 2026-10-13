@@ -1,0 +1,81 @@
+---
+/** Adsterra ad units (live). Pablo's account keys are in the atOptions blocks;
+    each container is pre-sized to its ad format so nothing shifts (CLS <= 0.1).
+    Layouts:
+    - top: 728x90 leaderboard (desktop) / 320x50 (mobile), under the navbar.
+    - below: 300x250 rectangle under the generator card (home + 6 landings).
+    The 160x600 skyscraper key is unused for now (no side slot in the layout).
+    Social Bar (site-wide, floating) loads from the external script in
+    BaseLayout; no container needed.
+    Rules: ads never between generator input and output. */
+
+interface Props {
+  slot: 'top' | 'below';
+}
+
+const { slot } = Astro.props;
+---
+
+{
+  slot === 'top' ? (
+    <div class="mx-auto max-w-6xl px-4 pt-3">
+      {/* Desktop 728x90 */}
+      <div class="hidden justify-center md:flex">
+        <div
+          class="ad-slot-top flex items-center justify-center overflow-hidden rounded-lg"
+          style="min-height: 90px; width: 728px;"
+          data-ad-slot="adsterra-top-desktop"
+        >
+          <script is:inline>
+            atOptions = {
+              'key': 'a45baf2e74d336bafbb08e78a667d0e7',
+              'format': 'iframe',
+              'height': 90,
+              'width': 728,
+              'params': {},
+            };
+          </script>
+          <script is:inline src="https://www.highrevenueformat.com/a45baf2e74d336bafbb08e78a667d0e7/invoke.js"></script>
+        </div>
+      </div>
+      {/* Mobile 320x50 */}
+      <div class="flex justify-center md:hidden">
+        <div
+          class="ad-slot-top flex items-center justify-center overflow-hidden rounded-lg"
+          style="min-height: 50px; width: 320px;"
+          data-ad-slot="adsterra-top-mobile"
+        >
+          <script is:inline>
+            atOptions = {
+              'key': '7a8b0d609bcd7ad069a4111cc5e3d30d',
+              'format': 'iframe',
+              'height': 50,
+              'width': 320,
+              'params': {},
+            };
+          </script>
+          <script is:inline src="https://www.highrevenueformat.com/7a8b0d609bcd7ad069a4111cc5e3d30d/invoke.js"></script>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="mx-auto mt-6 max-w-[728px] px-4">
+      <div
+        class="ad-slot-below mx-auto flex items-center justify-center overflow-hidden rounded-lg"
+        style="min-height: 250px; width: 300px;"
+        data-ad-slot="adsterra-below"
+      >
+        <script is:inline>
+          atOptions = {
+            'key': 'd7cb2213d5c33b8b29d7c1e8ef06e494',
+            'format': 'iframe',
+            'height': 250,
+            'width': 300,
+            'params': {},
+          };
+        </script>
+        <script is:inline src="https://www.highrevenueformat.com/d7cb2213d5c33b8b29d7c1e8ef06e494/invoke.js"></script>
+      </div>
+    </div>
+  )
+}

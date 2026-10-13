@@ -1,0 +1,89 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { TOOLS } from '../lib/site';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+
+const isActive = (href: string) => path === href;
+const isHome = path === '/';
+const label = (a: string) =>
+  a === 'tracing' ? 'Tracing' : a === 'wordsearch' ? 'Word Search' : a.charAt(0).toUpperCase() + a.slice(1);
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+  <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-5" aria-label="Main">
+    <a href="/" class="flex min-h-11 items-center gap-2">
+      <img src="/favicon.svg" alt="" width="22" height="22" class="size-[22px]" />
+      <span class="text-[15px] font-bold tracking-tight text-ink">Kids Worksheets Maker</span>
+    </a>
+
+    <div class="flex items-center gap-1">
+      <!-- Desktop: a direct link per generator -->
+      <ul class="hidden items-center gap-1 text-sm lg:flex">
+        {
+          TOOLS.map((tool) => (
+            <li>
+              <a
+                href={`/${tool.slug}`}
+                aria-current={isActive(`/${tool.slug}`) ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-11 items-center rounded-md px-3 transition-colors',
+                  isActive(`/${tool.slug}`) ? 'bg-brand-soft text-brand' : 'text-muted hover:text-ink',
+                ]}
+              >
+                {label(tool.activity)}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/all-generators"
+            aria-current={isActive('/all-generators') ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 items-center rounded-md px-3 transition-colors',
+              isActive('/all-generators') ? 'bg-brand-soft text-brand' : 'text-muted hover:text-ink',
+            ]}
+          >
+            All
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile: dropdown with every generator -->
+      <details class="relative lg:hidden">
+        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-3 text-sm text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+          Generators
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </summary>
+        <div class="absolute right-0 top-full z-50 mt-1 w-64 rounded-xl border border-line bg-surface p-2 shadow-xl">
+          <ul class="text-sm">
+            <li>
+              <a href="/" class:list={['flex min-h-11 items-center rounded-lg px-3 hover:bg-surface-2', isHome ? 'text-brand' : 'text-ink']}>Home — make anything</a>
+            </li>
+            {
+              TOOLS.map((tool) => (
+                <li>
+                  <a
+                    href={`/${tool.slug}`}
+                    class:list={[
+                      'flex min-h-11 items-center rounded-lg px-3 hover:bg-surface-2',
+                      isActive(`/${tool.slug}`) ? 'text-brand' : 'text-ink',
+                    ]}
+                  >
+                    {tool.h1.replace('Free ', '')}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="/all-generators" class:list={['flex min-h-11 items-center rounded-lg px-3 hover:bg-surface-2', isActive('/all-generators') ? 'text-brand' : 'text-ink']}>All generators</a>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>

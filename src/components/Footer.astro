@@ -1,0 +1,51 @@
+---
+import { TOOLS } from '../lib/site';
+
+const year = new Date().getFullYear();
+
+const siteLinks = [
+  { href: '/all-generators', label: 'All generators' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/affiliate-disclosure', label: 'Affiliate disclosure' },
+];
+
+const linkClass = 'inline-flex min-h-10 items-center text-sm text-muted transition-colors hover:text-ink';
+---
+
+<footer class="mt-20 border-t border-line">
+  <div class="mx-auto grid max-w-4xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <p class="flex items-center gap-2 text-[15px] font-bold tracking-tight text-ink">
+        <img src="/favicon.svg" alt="" width="20" height="20" class="size-5" />
+        Kids Worksheets Maker
+      </p>
+      <p class="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+        Free printable worksheet generators for kids. Math, tracing, word searches, mazes, sudoku and coloring pages, PDF instantly in your browser. No sign-up.
+      </p>
+    </div>
+
+    <nav aria-labelledby="footer-generators">
+      <h2 id="footer-generators" class="text-[11px] font-semibold uppercase tracking-widest text-muted">Generators</h2>
+      <ul class="mt-1">
+        {TOOLS.slice(0, 6).map((tool) => (
+          <li><a class={linkClass} href={`/${tool.slug}`}>{tool.h1.replace('Free ', '')}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-site">
+      <h2 id="footer-site" class="text-[11px] font-semibold uppercase tracking-widest text-muted">Site</h2>
+      <ul class="mt-1">
+        {siteLinks.map((link) => (
+          <li><a class={linkClass} href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-line py-4 text-center text-xs text-muted">
+    © {year} Kids Worksheets Maker · Free printable worksheets for kids
+  </div>
+</footer>

@@ -1,0 +1,52 @@
+---
+/** Three states: system (no attribute), light, dark (explicit attribute).
+    The anti-flash script lives in BaseLayout, before first paint. */
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  class="grid size-11 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+  aria-label="Switch to light theme"
+  title="Switch theme"
+>
+  <svg data-icon="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" class="size-4" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+  </svg>
+  <svg data-icon="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<style>
+  /* The icon shown points to the theme you switch TO, not the current one. */
+  [data-icon="moon"] { display: none; }
+  :root[data-theme="light"] [data-icon="sun"] { display: none; }
+  :root[data-theme="light"] [data-icon="moon"] { display: block; }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) [data-icon="sun"] { display: none; }
+    :root:not([data-theme="dark"]) [data-icon="moon"] { display: block; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('theme-toggle');
+
+  function currentTheme(): 'light' | 'dark' {
+    const explicit = document.documentElement.dataset.theme;
+    if (explicit === 'light' || explicit === 'dark') return explicit;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  toggle?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage blocked: theme still applies for this visit */
+    }
+    toggle.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
+  });
+</script>

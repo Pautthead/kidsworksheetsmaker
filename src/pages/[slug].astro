@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PrintableStudio from '../components/PrintableStudio.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { TOOLS, toolBySlug } from '../lib/site';
+import { webApplicationSchema, faqSchema, breadcrumbSchema, ld } from '../lib/schema';
+
+export function getStaticPaths() {
+  return TOOLS.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
+}
+
+const { tool } = Astro.props as { tool: NonNullable<ReturnType<typeof toolBySlug>> };
+
+const faqs: Record<string, { q: string; a: string }[]> = {
+  math: [
+    { q: 'Is this math worksheet generator free?', a: 'Yes, completely free with no sign-up. Generate unlimited math worksheets and download the PDF instantly.' },
+    { q: 'What operations can I include?', a: 'Addition, subtraction, multiplication and division. Mix any combination and set the number range your kids are working on.' },
+    { q: 'Do the worksheets include an answer key?', a: 'Yes. Every math worksheet includes a full answer key so you can check solutions fast.' },
+    { q: 'What ages is this for?', a: 'Set the number range to match the level: small numbers for preschool and kindergarten, up to 999 for older kids.' },
+    { q: 'Can I print it on A4?', a: 'Yes. The PDF is generated for US Letter and prints fine on A4.' },
+    { q: 'Can I use the worksheets in my classroom?', a: 'Absolutely. Print as many copies as you need for your students, no license needed.' },
+  ],
+  tracing: [
+    { q: 'Is this name tracing generator free?', a: 'Yes. Free with no sign-up, unlimited worksheets, instant PDF download.' },
+    { q: 'Can I trace any name?', a: 'Any name or word up to 20 characters. Perfect for first names, last names or sight words.' },
+    { q: 'How many practice lines can I add?', a: 'Between 2 and 6 dotted lines per page, with optional writing guides.' },
+    { q: 'Is it good for preschoolers?', a: 'Yes. The dotted letters with guide lines are designed for preschool and kindergarten handwriting practice.' },
+    { q: 'Does it work on a phone?', a: 'Yes. Everything runs in your browser: type the name, generate and download the PDF from any device.' },
+    { q: 'Can I reuse it every week?', a: 'Yes. Come back, type the same name and print a fresh sheet whenever you need it.' },
+  ],
+  wordsearch: [
+    { q: 'Is this word search maker free?', a: 'Yes. Free with no sign-up. Create as many printable word searches as you want.' },
+    { q: 'How many words can I add?', a: 'As many as fit your grid: type a comma-separated list and the maker places them automatically.' },
+    { q: 'Does it include the solution?', a: 'Yes. Every puzzle prints with the answer locations listed below the grid.' },
+    { q: 'What grid sizes are available?', a: '10x10, 12x12 and 15x15. Bigger grids for longer word lists.' },
+    { q: 'Can I use it for spelling practice?', a: 'That is one of the best uses: paste this week spelling list and print a puzzle for the class.' },
+    { q: 'Does it work on mobile?', a: 'Yes. Everything runs in your browser, no app needed.' },
+  ],
+  maze: [
+    { q: 'Is this maze maker free?', a: 'Yes. Free with no sign-up, unlimited printable mazes with instant PDF.' },
+    { q: 'Are the mazes always solvable?', a: 'Yes. Every maze is generated with a guaranteed path from start to finish.' },
+    { q: 'What difficulty levels exist?', a: 'Easy, medium and hard. Higher difficulty means longer winding paths.' },
+    { q: 'What ages are these mazes for?', a: 'Easy mazes for ages 4-6, medium for 6-9 and hard for 9 and up.' },
+    { q: 'Does the PDF include the solution?', a: 'Yes, the solution path is computed and included so you can check it.' },
+    { q: 'Can I print different mazes every time?', a: 'Yes. Click new variation and the generator builds a fresh maze every time.' },
+  ],
+  sudoku: [
+    { q: 'Is this sudoku maker for kids free?', a: 'Yes. Free with no sign-up and unlimited printable puzzles.' },
+    { q: 'What grid sizes are available?', a: '4x4 for ages 4-6 and 6x6 for ages 6-9. Kid-friendly sizes, not the adult 9x9.' },
+    { q: 'Does every puzzle have one solution?', a: 'Yes. Each puzzle is generated and verified to have exactly one solution.' },
+    { q: 'Is the answer key included?', a: 'Yes, the full solution grid is included with every download.' },
+    { q: 'What difficulty should I pick?', a: 'Easy for first-timers, medium once they know the rules, hard for confident little solvers.' },
+    { q: 'Can teachers print copies for the class?', a: 'Yes, print as many as you need.' },
+  ],
+  handwriting: [
+    { q: 'Is this handwriting worksheet generator free?', a: 'Yes. Free with no sign-up, unlimited practice sheets with instant PDF.' },
+    { q: 'What can I practice?', a: 'Any word or short sentence: names, sight words, the alphabet or a weekly spelling list.' },
+    { q: 'Are the letters dotted for tracing?', a: 'Yes, the words print as dotted letters with guided writing lines.' },
+    { q: 'What ages is this for?', a: 'Preschool through 2nd grade, or anyone working on handwriting.' },
+    { q: 'Does it work on a tablet?', a: 'Yes. Everything runs in the browser on any device.' },
+    { q: 'Can I print in A4?', a: 'Yes, the PDF prints fine on US Letter and A4.' },
+  ],
+};
+
+const bodyText: Record<string, string> = {
+  math: 'A free math worksheet generator for parents, teachers and homeschoolers. Pick the operations, set the number range and generate a printable worksheet with an answer key in seconds. Everything runs in your browser, nothing to install and no account needed. Great for daily practice, homework sheets and classroom warm-ups.',
+  tracing: 'A free name tracing generator for preschool and kindergarten. Type any name and get a printable worksheet with dotted letters and guided writing lines. Perfect for kids learning to write their own name. Everything runs in your browser with instant PDF download, no sign-up.',
+  wordsearch: 'A free word search maker with your own word list. Paste this week spelling words or a themed vocabulary list, pick the grid size and download a printable puzzle with the solution included. Runs entirely in your browser, no app and no account required.',
+  maze: 'Free printable mazes for kids with a guaranteed solution. Choose the size and difficulty, then download the PDF instantly. Every maze is generated fresh, so you can print a new one every time. Great for road trips, rainy afternoons and classroom quiet time.',
+  sudoku: 'A free sudoku maker designed for kids. 4x4 and 6x6 grids with verified unique solutions and answer keys. Pick the size and difficulty, generate and print. The friendliest way to introduce logic puzzles to young kids.',
+  handwriting: 'A free handwriting worksheet generator. Type any word or sentence and print dotted practice sheets with writing guides. Ideal for preschool, kindergarten and early elementary handwriting practice. No sign-up, instant PDF.',
+};
+
+const faq = faqs[tool.activity] ?? [];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webApplicationSchema(tool.h1, tool.description, `/${tool.slug}`),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: tool.h1.replace('Free ', ''), path: `/${tool.slug}` },
+    ]),
+  ],
+};
+const siblings = TOOLS.filter((t) => t.slug !== tool.slug).slice(0, 2);
+---
+
+<BaseLayout title={tool.title} description={tool.description}>
+  <script type="application/ld+json" set:html={ld(schema)} />
+  <main class="mx-auto max-w-4xl px-4 pb-16">
+    <nav class="pt-4 text-sm text-muted">
+      <a href="/" class="hover:text-brand">Home</a>
+      <span class="mx-1">/</span>
+      <span class="text-muted">{tool.h1.replace('Free ', '')}</span>
+    </nav>
+
+    <section class="mt-4">
+      <h1 class="text-3xl font-bold text-ink sm:text-4xl">{tool.h1}</h1>
+      <p class="mt-3 max-w-2xl text-muted">{tool.description}</p>
+    </section>
+
+    <section class="mt-8">
+      <PrintableStudio activity={tool.activity as 'math' | 'tracing' | 'wordsearch' | 'maze' | 'sudoku' | 'coloring'} />
+    </section>
+
+    <AdSlot slot="below" />
+
+    <section class="mt-10">
+      <p class="max-w-3xl text-muted">{bodyText[tool.activity]}</p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold text-ink">Frequently asked questions</h2>
+      <div class="mt-4 space-y-4">
+        {faq.map((f) => (
+          <div>
+            <h3 class="font-semibold text-ink">{f.q}</h3>
+            <p class="mt-1 text-muted">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold text-ink">More worksheet generators</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {siblings.map((s) => (
+          <li>
+            <a href={`/${s.slug}`} class="block rounded-xl border border-line px-4 py-3 font-semibold text-brand hover:border-brand">
+              {s.h1.replace('Free ', '')}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
