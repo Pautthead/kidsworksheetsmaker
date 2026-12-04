@@ -11,9 +11,11 @@ interface Props {
   robots?: string;
   /** Hide the top ad banner (legal pages) */
   noAds?: boolean;
+  /** Hide only the Social Bar (404) */
+  noSocialBar?: boolean;
 }
 
-const { title, description, canonical, robots = 'index, follow', noAds = false } = Astro.props;
+const { title, description, canonical, robots = 'index, follow', noAds = false, noSocialBar = false } = Astro.props;
 const SITE = 'https://kidsworksheetsmaker.com';
 const canonical0 = canonical ?? new URL(Astro.url.pathname, SITE).href.replace(/\/$/, '');
 const cleaned = canonical0.replace(/\.html$/, '').replace(/\/index$/, '');
@@ -67,7 +69,7 @@ const ogImage = `${SITE}/og-image.png`;
     <slot name="head" />
 
     <!-- Adsterra Social Bar (site-wide, floating; no container needed) -->
-    <script is:inline async src="https://pl31805366.profitableratecpmnetwork.com/51/e1/af/51e1afbd116592a7d99f40a1bebb4b83.js"></script>
+    {!noSocialBar && <script is:inline async src="https://pl31805366.profitableratecpmnetwork.com/51/e1/af/51e1afbd116592a7d99f40a1bebb4b83.js"></script>}
   </head>
   <body class="min-h-screen bg-bg text-ink antialiased">
     <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>

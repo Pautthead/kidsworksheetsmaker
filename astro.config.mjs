@@ -15,7 +15,7 @@ export default defineConfig({
       filter: (page) => {
         const url = new URL(page);
         const p = url.pathname.replace(/\/$/, '');
-        return !['/privacy', '/terms', '/about', '/contact', '/affiliate-disclosure'].includes(p);
+        return !['/404', '/privacy', '/terms', '/about', '/contact', '/affiliate-disclosure'].includes(p);
       },
     }),
   ],
